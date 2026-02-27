@@ -1,0 +1,31 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "iflow-mcp_krishnapopat-a2a-using-mcp"
+version = "0.1.0"
+description = "Multi-agent system using Gemini LLM and MCP for lead creation and verification"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "python-dotenv",
+    "google-generativeai",
+    "mcp-core",
+    "simple-salesforce",
+    "fastapi",
+    "uvicorn[standard]",
+    "httpx",
+]
+
+[project.scripts]
+salesforce-mcp = "salesforce_mcp_server:main"
+finance-mcp = "finance_mcp_server:main"
+legal-mcp = "legal_mcp_server:main"
+
+[project.urls]
+Homepage = "https://github.com/iflow-mcp/krishnapopat-a2a-using-mcp"
+Repository = "https://github.com/iflow-mcp/krishnapopat-a2a-using-mcp"
+
+[tool.hatch.build.targets.wheel]
+packages = ["."]

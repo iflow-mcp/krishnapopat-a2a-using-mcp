@@ -459,5 +459,8 @@ async def run():
             ),
         )
 
-if __name__ == "__main__":
+def main():
     asyncio.run(run())
+
+if __name__ == "__main__":
+    main()
